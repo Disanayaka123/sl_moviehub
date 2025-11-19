@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thumbnail Gallery</title>
+
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #1a1a1a;
+      --text: #fff;
+      --input-bg: #222;
+      --input-text: #fff;
+
+      /* DARK MODE THUMB BORDER */
+      --thumb-border: #333;
+
+      --card-shadow: rgba(0,0,0,0.4);
+      --card-shadow-hover: rgba(0,0,0,0.6);
+    }
+
+    /* LIGHT MODE — ONLY CHANGE BORDER */
+    .light {
+      --bg: #f7f7f7;
+      --bg2: #ffffff;
+      --text: #000;
+      --input-bg: #333;
+      --input-text: #fff;
+
+      /* Only border changes — thumbnail color stays dark */
+      --thumb-border: #777;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    /* Toggle Button */
+    #modeBtn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      border: none;
+      font-weight: bold;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    #modeBtn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Search Bar */
+    #searchBox {
+      width: 95%;
+      max-width: 400px;
+      padding: 12px 18px;
+      border-radius: 20px;
+      border: none;
+      margin-bottom: 25px;
+      font-size: 16px;
+      outline: none;
+      background: var(--input-bg);
+      color: var(--input-text);
+    }
+
+    a {
+      text-decoration: none !important;
+      color: inherit;
+    }
+
+    /* Gallery Layout */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* Thumbnails */
+    .thumb {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transform: scale(1);
+      transition: 0.25s;
+      box-shadow: 0 4px 10px var(--card-shadow);
+      border: 2px solid var(--thumb-border); /* ONLY THIS CHANGES IN LIGHT MODE */
+      text-align: center;
+    }
+
+    .thumb:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 20px var(--card-shadow-hover);
+    }
+
+    /* Thumbnail images — ALWAYS DARK, no change in light mode */
+    .thumb img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #222;
+    }
+
+    /* Titles */
+    .thumb-title {
+      margin-top: 8px;
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 500;
+      padding: 0;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <button id="modeBtn">Light Mode</button>
+
+  <h1>SL Gallery</h1>
+
+  <input id="searchBox" type="text" placeholder="Search" />
+
+  <div class="gallery" id="gallery">
+
+    <a class="thumb" href="https://example.com" target="_blank" data-title="car photo">
+      <img src="https://placehold.co/300" />
+      <div class="thumb-title">car photo</div>
+    </a>
+
+    <a class="thumb" href="https://example.com" target="_blank" data-title="nature tree">
+      <img src="https://placehold.co/301" />
+      <div class="thumb-title">nature tree</div>
+    </a>
+
+    <a class="thumb" href="https://example.com" target="_blank" data-title="gaming wallpaper">
+      <img src="https://placehold.co/302" />
+      <div class="thumb-title">gaming wallpaper</div>
+    </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="car photo">
+    <img src="https://placehold.co/300" />
+    <div class="thumb-title">car photo</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="nature tree">
+    <img src="https://placehold.co/301" />
+    <div class="thumb-title">nature tree</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="gaming wallpaper">
+    <img src="https://placehold.co/302" />
+    <div class="thumb-title">gaming wallpaper</div>
+  </a>
+
+  <!-- New Thumbnails -->
+  <a class="thumb" href="https://example.com" target="_blank" data-title="beach sunset">
+    <img src="https://placehold.co/303" />
+    <div class="thumb-title">beach sunset</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="mountain view">
+    <img src="https://placehold.co/304" />
+    <div class="thumb-title">mountain view</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="city night">
+    <img src="https://placehold.co/305" />
+    <div class="thumb-title">city night</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="forest trail">
+    <img src="https://placehold.co/306" />
+    <div class="thumb-title">forest trail</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="river stream">
+    <img src="https://placehold.co/307" />
+    <div class="thumb-title">river stream</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="desert sand">
+    <img src="https://placehold.co/308" />
+    <div class="thumb-title">desert sand</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="snow mountain">
+    <img src="https://placehold.co/309" />
+    <div class="thumb-title">snow mountain</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="river bridge">
+    <img src="https://placehold.co/310" />
+    <div class="thumb-title">river bridge</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="autumn leaves">
+    <img src="https://placehold.co/311" />
+    <div class="thumb-title">autumn leaves</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="ocean waves">
+    <img src="https://placehold.co/312" />
+    <div class="thumb-title">ocean waves</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="sunrise sky">
+    <img src="https://placehold.co/313" />
+    <div class="thumb-title">sunrise sky</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="night stars">
+    <img src="https://placehold.co/314" />
+    <div class="thumb-title">night stars</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="city skyline">
+    <img src="https://placehold.co/315" />
+    <div class="thumb-title">city skyline</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="flower garden">
+    <img src="https://placehold.co/316" />
+    <div class="thumb-title">flower garden</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="rainforest">
+    <img src="https://placehold.co/317" />
+    <div class="thumb-title">rainforest</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="ice cave">
+    <img src="https://placehold.co/318" />
+    <div class="thumb-title">ice cave</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="volcano lava">
+    <img src="https://placehold.co/319" />
+    <div class="thumb-title">volcano lava</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="wild animals">
+    <img src="https://placehold.co/320" />
+    <div class="thumb-title">wild animals</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="rainy street">
+    <img src="https://placehold.co/321" />
+    <div class="thumb-title">rainy street</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="snow forest">
+    <img src="https://placehold.co/322" />
+    <div class="thumb-title">snow forest</div>
+  </a>
+
+  <a class="thumb" href="https://example.com" target="_blank" data-title="tropical island">
+    <img src="https://placehold.co/323" />
+    <div class="thumb-title">tropical island</div>
+  </a>
+
+</div>
+
+
+  <script>
+    /* Fade-in effect */
+    document.querySelectorAll('.thumb img').forEach(img => {
+      img.style.opacity = '0';
+      img.onload = () => {
+        img.style.transition = 'opacity 0.5s ease';
+        img.style.opacity = '1';
+      };
+    });
+
+    /* Dark/Light Mode Toggle */
+    const body = document.body;
+    const btn = document.getElementById("modeBtn");
+
+    if (localStorage.getItem("mode") === "light") {
+      body.classList.add("light");
+      btn.textContent = "Dark Mode";
+    }
+
+    btn.onclick = () => {
+      body.classList.toggle("light");
+      if (body.classList.contains("light")) {
+        btn.textContent = "Dark Mode";
+        localStorage.setItem("mode", "light");
+      } else {
+        btn.textContent = "Light Mode";
+        localStorage.setItem("mode", "dark");
+      }
+    };
+
+    /* Search Function */
+    const searchBox = document.getElementById("searchBox");
+    const items = document.querySelectorAll(".thumb");
+
+    searchBox.addEventListener("input", () => {
+      const value = searchBox.value.toLowerCase();
+      items.forEach(item => {
+        const title = item.getAttribute("data-title").toLowerCase();
+        item.style.display = title.includes(value) ? "block" : "none";
+      });
+    });
+  </script>
+
+</body>
+</html>
